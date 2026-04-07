@@ -1,0 +1,413 @@
+/* ═══════════════════════════════════════════════════════════════
+   Card.css  —  All card animations, hover effects, keyframes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. CONTINUOUS FLOATING KEYFRAMES ──────────────────────────────────────── */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(0.4deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-0.4deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* ── 2. SHIMMER SWEEP ACROSS IMAGE ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* ── 3. CARD ENTRY (staggered via CSS var) ──────────────────────────────────── */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.95);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ── 4. BADGE PULSE ─────────────────────────────────────────────────────────── */
+@keyframes badgePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 200, 66, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 200, 66, 0);
+  }
+}
+
+/* ── 5. BUTTON SHINE ─────────────────────────────────────────────────────────── */
+@keyframes btnShine {
+  0% {
+    left: -80%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* ── 6. GLOW BREATHE ──────────────────────────────────────────────────────────── */
+@keyframes glowBreathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ── 7. IMAGE DRIFT (subtle pan on float) ─────────────────────────────────── */
+@keyframes imageDrift {
+  0%,
+  100% {
+    transform: scale(1.04) translateY(0px);
+  }
+  50% {
+    transform: scale(1.06) translateY(-4px);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CARD WRAPPER
+   ══════════════════════════════════════════════════════════════ */
+.card {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+
+  /* Appearance */
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+
+  /* ✅ REQ: smooth transition for scale + shadow */
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.45s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth);
+
+  /* Entry animation — delay controlled by --index CSS custom prop */
+  animation: cardReveal 0.7s var(--ease-smooth) both;
+  animation-delay: calc(var(--index, 0) * 120ms);
+
+  /* ✅ REQ: continuous floating animation */
+  /* Applied only when card is not being hovered */
+  animation:
+    cardReveal 0.7s var(--ease-smooth) calc(var(--index, 0) * 120ms) both,
+    float 5.5s ease-in-out calc(var(--index, 0) * 0.8s) infinite;
+}
+
+/* ── BOTTOM GLOW (rendered via pseudo-element, breathes) ───────────────────── */
+.card::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--amber-300),
+    transparent
+  );
+  border-radius: 50%;
+  opacity: 0;
+  animation: glowBreathe 4s ease-in-out calc(var(--index, 0) * 0.8s) infinite;
+  z-index: 2;
+}
+
+/* ✅ REQ: scale on hover + multiple transforms together ───────────────────── */
+.card:hover {
+  transform: scale(1.05) translateY(-8px) rotate(0.3deg);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-glow);
+  /* Pause floating so it doesn't fight the hover lift */
+  animation-play-state: paused;
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation-play-state: paused;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   IMAGE SECTION
+   ══════════════════════════════════════════════════════════════ */
+.card__image-wrap {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* ✅ bonus: image subtly drifts as part of float */
+  animation: imageDrift 5.5s ease-in-out calc(var(--index, 0) * 0.8s) infinite;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+/* ✅ Image zoom + multiple transforms on hover */
+.card:hover .card__image {
+  transform: scale(1.08) translateY(-4px);
+  animation-play-state: paused;
+}
+
+/* Image shimmer overlay */
+.card__image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: shimmer 2.4s linear infinite;
+}
+
+.card:hover .card__image-wrap::after {
+  opacity: 1;
+}
+
+/* Gradient fade from image into body */
+.card__image-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--bg-raised));
+  pointer-events: none;
+}
+
+/* Badge on image */
+.card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(245, 200, 66, 0.4);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--amber-300);
+  backdrop-filter: blur(8px);
+  animation: badgePulse 2.5s ease-in-out calc(var(--index, 0) * 0.4s) infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CARD BODY
+   ══════════════════════════════════════════════════════════════ */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 24px;
+  flex: 1;
+}
+
+/* ── Meta row (category + rating) */
+.card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card__category {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--sage-400);
+}
+
+.card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber-300);
+}
+
+/* ✅ REQ: Title */
+.card__title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  color: var(--text-primary);
+  transition: color 0.3s var(--ease-smooth);
+}
+
+.card:hover .card__title {
+  color: var(--amber-100);
+}
+
+.card__desc {
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ── Divider */
+.card__divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}
+
+/* ── Footer row */
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.card__price {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--amber-300);
+  line-height: 1;
+}
+
+.card__price-sub {
+  font-size: 11px;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-muted);
+  font-family: "Outfit", sans-serif;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BUTTON
+   ══════════════════════════════════════════════════════════════ */
+.card__btn {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-family: "Outfit", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  /* Default state */
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+
+  /* ✅ REQ: button transition for color + movement */
+  transition:
+    background 0.3s var(--ease-smooth),
+    color 0.3s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth),
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+/* Shine pseudo-element */
+.card__btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ✅ REQ: button hover → color change + translateY */
+.card__btn:hover {
+  background: var(--amber-300);
+  color: #1a1200;
+  border-color: var(--amber-300);
+  box-shadow: 0 8px 24px rgba(245, 200, 66, 0.35);
+  /* ✅ BONUS: multiple transforms together */
+  transform: translateY(-3px) scale(1.04);
+}
+
+.card__btn:hover::before {
+  animation: btnShine 0.55s ease forwards;
+  opacity: 1;
+}
+
+.card__btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 3px 10px rgba(245, 200, 66, 0.2);
+}
+
+/* Variant: primary (filled) button */
+.card__btn--primary {
+  background: linear-gradient(
+    135deg,
+    var(--amber-400) 0%,
+    var(--amber-300) 100%
+  );
+  color: #1a1200;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(200, 139, 16, 0.3);
+}
+
+.card__btn--primary:hover {
+  background: linear-gradient(135deg, var(--amber-300) 0%, #ffe066 100%);
+  transform: translateY(-4px) scale(1.05) rotate(-0.5deg);
+  box-shadow: 0 12px 32px rgba(245, 200, 66, 0.45);
+}

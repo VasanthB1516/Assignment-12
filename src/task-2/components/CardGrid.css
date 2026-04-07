@@ -1,0 +1,99 @@
+.page-header {
+  text-align: center;
+  padding: 72px 24px 48px;
+  position: relative;
+}
+
+.page-header__eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--sage-400);
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  border: 1px solid rgba(110, 156, 120, 0.3);
+  border-radius: 100px;
+}
+
+.page-header__title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.page-header__title em {
+  font-style: italic;
+  background: linear-gradient(
+    90deg,
+    var(--amber-300) 0%,
+    var(--amber-500) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header__subtitle {
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px 48px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 8px 22px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  font-family: "Outfit", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s var(--ease-spring);
+}
+
+.filter-tab:hover {
+  border-color: rgba(110, 156, 120, 0.4);
+  color: var(--sage-200);
+  transform: translateY(-1px);
+}
+
+.filter-tab.active {
+  background: var(--sage-600);
+  border-color: var(--sage-600);
+  color: var(--text-primary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 32px;
+  padding: 0 clamp(20px, 5vw, 80px) 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.card-grid-wrap {
+  position: relative;
+}

@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "email": "sk@gmail.com",
+      "password": "$2a$10$jnq2Oo27khz4JYGgWe818eVYzuu744RY3.pIkkw8DWCe2caaTAOsG",
+      "fullname": "sk",
+      "id": 1
+    },
+    {
+      "email": "sks@gmail.com",
+      "password": "$2a$10$KEqiyqvGDi1DILyKsnvgluFMduMKqrPPHnOeQJoQoE/X9LURnF5Ri",
+      "fullname": "sks",
+      "id": 2
+    },
+    {
+      "email": "avi@gmail.com",
+      "password": "$2a$10$5QNDjBnpeCB5AbH5smRhjOi9Ebv/rckBwphdDeS5w9TB/hwfpr5M.",
+      "name": "avi",
+      "id": 3
+    },
+    {
+      "email": "v@gmail.com",
+      "password": "$2a$10$XO0lUyYt12ega2Wf.F3sL.9O6SFSUHEc8P11W88zmuRhfKFKSQi02",
+      "name": "vasanth",
+      "id": 4
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "title": "Hello World",
+      "userId": "1"
+    }
+  ]
+}
